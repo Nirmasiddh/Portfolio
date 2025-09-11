@@ -23,9 +23,9 @@ const Home = () => {
         </a>
       </div>
 
-      <div>
-        <img className='w-2/4 rounded-full' src={Nirma} alt="Nirma" />
-      </div>
+      <div className='flex justify-center md:justify-center'>
+  <img className='w-2/4 rounded-full' src={Nirma} alt="Nirma" />
+</div>
     </div>
   );
 };

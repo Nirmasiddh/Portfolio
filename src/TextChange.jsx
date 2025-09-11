@@ -1,34 +1,42 @@
 import React, { useState, useEffect } from 'react';
 
 const TextChange = () => {
-  const texts = ["Hello, I am Nirma", "Hello, I am Nirma", "I am a Front-End Developer"];
+  const texts = ["Hello, I am Nirma", "Welcome To My Portfolio", "I am a Front-End Developer"];
   const [currentText, setCurrentText] = useState("");
-  const [endValue, setEndValue] = useState(1);
-  const [isForward, setIsForward] = useState(true);
-  const [index, setIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [loopNum, setLoopNum] = useState(0);
+  const [typingSpeed, setTypingSpeed] = useState(150);
 
   useEffect(() => {
-    const intervalId = setInterval(() => {
-      setCurrentText(texts[index].substring(0, endValue));
+    let ticker = setInterval(() => {
+      tick();
+    }, typingSpeed);
 
-      if (isForward) {
-        setEndValue((prev) => prev + 1);
-      } else {
-        setEndValue((prev) => prev - 1);
-      }
+    return () => { clearInterval(ticker) };
+  }, [currentText] );
 
-      if (endValue > texts[index].length + 10) {
-        setIsForward(false);
-      }
+  const tick = () => {
+    const i = loopNum % texts.length;
+    const fullText = texts[i];
+    const updatedText = isDeleting
+      ? fullText.substring(0, currentText.length - 1)
+      : fullText.substring(0, currentText.length + 1);
 
-      if (endValue < 2) {
-        setIsForward(true);
-        setIndex((prev) => (prev + 1) % texts.length);
-      }
-    }, 100);
+    setCurrentText(updatedText);
 
-    return () => clearInterval(intervalId);
-  }, [endValue, isForward, index, texts]);
+    if (isDeleting) {
+      setTypingSpeed(prevSpeed => prevSpeed / 2);
+    }
+
+    if (!isDeleting && updatedText === fullText) {
+      setIsDeleting(true);
+      setTypingSpeed(30);
+    } else if (isDeleting && updatedText === '') {
+      setIsDeleting(false);
+      setLoopNum(loopNum + 1);
+      setTypingSpeed(150);
+    }
+  };
 
   return (
     <div className="transition ease duration-300 text-white text-xl">

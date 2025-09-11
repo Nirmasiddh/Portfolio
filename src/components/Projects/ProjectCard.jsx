@@ -2,7 +2,8 @@ import React from 'react';
 
 const ProjectCard = ({ title, main, image, demoLink, codeLink }) => {
   return (
-    <div className="p-3 md:p-6 flex flex-col w-80 bg-[#0c0e19] shadow-xl shadow-slate-900 rounded-2xl">
+    // Added Tailwind CSS classes for the hover effect
+    <div className="p-3 md:p-6 flex flex-col w-80 bg-[#0c0e19] shadow-xl shadow-slate-900 rounded-2xl transform transition-transform duration-300 hover:scale-105 hover:-translate-y-1">
       {/* Project Image */}
       {image && (
         <img
